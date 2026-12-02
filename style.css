@@ -952,6 +952,13 @@ body {
 [data-theme="light"] .homepage-editor-section > .editor-object, [data-theme="light"] .homepage-editor-section > .editor-array { border-color: #e6e8ef; background: #f8f9fc; }
 [data-theme="light"] .admin-page .form-group label { color: #525d73; }
 [data-theme="light"] .admin-page .form-group input, [data-theme="light"] .admin-page .form-group textarea, [data-theme="light"] .admin-page .form-group select, [data-theme="light"] .admin-page .editor-field textarea { color: #273148; border-color: #dfe3ec; background: #fff; }
+[data-theme="light"] .homepage-editor-section .editor-object, [data-theme="light"] .homepage-editor-section .editor-array { color: #263047; border-color: #e2e8f0; background: #f8fafc; }
+[data-theme="light"] .homepage-editor-section .editor-object > legend, [data-theme="light"] .homepage-editor-section .editor-array > legend { color: #4338ca; }
+[data-theme="light"] .homepage-editor-section .editor-item { color: #1e293b; border-color: #e2e8f0; background: #fff; }
+[data-theme="light"] .homepage-editor-section .editor-item-heading { color: #1e293b; }
+[data-theme="light"] .homepage-editor-section .editor-field label { color: #475569; }
+[data-theme="light"] .homepage-editor-section .editor-field textarea { color: #0f172a; border-color: #cbd5e1; background: #fff; }
+[data-theme="light"] .homepage-editor-section .editor-remove { color: #be123c; background: #fff1f2; }
 [data-theme="light"] .editor-item { border-color: #e3e6ef; background: #fff; }
 [data-theme="light"] .editor-item-heading { color: #364159; }
 [data-theme="light"] .admin-page .portal-secondary { color: #3d465c; border-color: #dfe3ed; background: #f5f6fa; }

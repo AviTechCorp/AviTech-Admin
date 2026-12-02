@@ -950,7 +950,6 @@ onAuthStateChanged(auth, async user => {
         stopAdminSubscriptions();
         gate.hidden = false;
         dashboard.hidden = true;
-        signOutButton.hidden = true;
         gateSignOutButton.hidden = true;
         gateMessage.textContent = 'Sign in with the specified admin email to manage the public homepage.';
         gateAccountLink.hidden = false;
