@@ -39,8 +39,6 @@
                 <div class="sidebar-bottom">
                     <div class="sidebar-account"><span class="account-avatar">A</span><span class="account-details"><strong>Administrator</strong><small id="adminEmailLabel"></small></span></div>
                     <a href="https://avitechcorp.github.io/AviTech/public/" class="sidebar-utility"><span>↗</span>View website</a>
-                    <a href="https://avitechcorp.github.io/AviTech/public/member.html" class="sidebar-utility" target="_blank" rel="noopener noreferrer"><span>↗</span>Member area</a>
-                    <button type="button" class="sidebar-utility sidebar-signout" id="signOutButton"><span>⇥</span>Sign out</button>
                 </div>
             </aside>
 
@@ -50,6 +48,10 @@
                     <div class="admin-breadcrumb"><span>Workspace</span><span>/</span><strong id="currentPageLabel">Overview</strong></div>
                     <div class="topbar-actions"><span class="publish-state" id="publishState">All changes saved</span><button type="button" class="portal-submit topbar-publish" id="saveContentButton">Publish changes</button><button type="button" class="theme-toggle admin-theme-toggle" id="adminThemeToggle" aria-label="Switch to light mode" title="Switch to light mode"><span id="adminThemeIcon">☀️</span></button></div>
                 </header>
+                <div class="admin-user-actions">
+                    <a class="portal-secondary" href="https://avitechcorp.github.io/AviTech/public/member.html">Member area</a>
+                    <button type="button" class="portal-secondary" id="signOutButton" hidden>Sign out</button>
+                </div>
                 <div class="admin-content">
                     <p class="portal-status admin-status" id="adminStatus" role="status" aria-live="polite"></p>
 

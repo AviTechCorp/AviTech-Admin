@@ -734,6 +734,8 @@ body {
 .admin-breadcrumb { display: flex; align-items: center; gap: 0.65rem; color: #8189a0; font-size: 0.78rem; }
 .admin-breadcrumb strong { color: #e5e7f2; font-weight: 600; }
 .topbar-actions { display: flex; align-items: center; gap: 1rem; }
+.admin-user-actions { display: flex; justify-content: flex-end; gap: 0.55rem; padding: 0.65rem clamp(1.25rem, 3vw, 2.8rem) 0; }
+.admin-user-actions .portal-secondary { min-height: 36px; padding: 0.5rem 0.85rem; font-size: 0.75rem; }
 .publish-state { color: #7e899d; font-size: 0.72rem; white-space: nowrap; }
 .publish-state::before { display: inline-block; width: 7px; height: 7px; margin-right: 0.45rem; border-radius: 50%; background: #34d399; content: ''; vertical-align: 1px; }
 .publish-state.is-dirty { color: #fbbf24; }
@@ -878,6 +880,7 @@ body {
     .admin-menu-toggle { display: block; flex: 0 0 auto; }
     .admin-breadcrumb { flex: 1; gap: 0.4rem; font-size: 0.7rem; }
     .topbar-actions { gap: 0.55rem; }
+    .admin-user-actions { padding: 0.55rem 1rem 0; }
     .publish-state { display: none; }
     .topbar-publish { min-height: 36px !important; padding: 0.5rem 0.65rem !important; font-size: 0.68rem !important; white-space: nowrap; }
     .admin-content { padding: 1.35rem 1rem 3rem; }
