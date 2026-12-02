@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin sign-in | AviTech</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="portal-page">
+    <main class="portal-shell">
+        <a class="portal-back" href="https://avitechcorp.github.io/AviTech/public/">← Back to AviTech</a>
+        <section class="portal-card">
+            <a href="https://avitechcorp.github.io/AviTech/public/" class="logo"><img src="avitech.jpg" alt="AviTech Logo" class="logo-image"></a>
+            <h1>Admin sign-in</h1>
+            <p class="portal-intro">Sign in with the verified AviTech administrator account. Member registration is available on the public website.</p>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="authEmail">Email address</label>
+                    <input id="authEmail" type="email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+                </div>
+                <button class="portal-submit" id="authSubmit" type="submit">Sign in</button>
+            </form>
+            <button type="button" class="portal-text-button" id="resetPassword">Forgot password?</button>
+            <button type="button" class="portal-text-button" id="resendVerification" hidden>Resend verification email</button>
+            <p class="portal-status" id="authStatus" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

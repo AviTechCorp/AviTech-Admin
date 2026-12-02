@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AviTech</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="portal-page admin-page">
+    <main class="admin-app">
+        <section class="portal-card admin-gate" id="adminGate">
+            <a href="https://avitechcorp.github.io/AviTech/public/" class="logo"><img src="avitech.jpg" alt="AviTech Logo" class="logo-image"></a>
+            <p class="eyebrow">AviTech CMS</p>
+            <h1>Admin access</h1>
+            <p class="portal-intro" id="gateMessage">Checking your account…</p>
+            <button type="button" class="portal-submit" id="resendVerificationButton" hidden>Resend verification email</button>
+            <button type="button" class="portal-submit" id="verifyAgainButton" hidden>I've verified my email — check again</button>
+            <a class="portal-submit portal-link-button" id="gateAccountLink" href="auth.html">Sign in as administrator</a>
+            <button type="button" class="portal-text-button gate-signout" id="gateSignOutButton" hidden>Sign out</button>
+        </section>
+
+        <div class="admin-layout" id="adminDashboard" hidden>
+            <aside class="admin-sidebar">
+                <a href="#overview" class="admin-brand" aria-label="AviTech dashboard overview">
+                    <img src="avitech.jpg" alt="" class="logo-image">
+                    <span><strong>AviTech</strong><small>CONTROL CENTER</small></span>
+                </a>
+                <div class="sidebar-label">WORKSPACE</div>
+                <nav class="admin-nav" aria-label="Admin menu">
+                    <a href="#overview" class="admin-nav-link" data-view="overview"><span class="admin-nav-icon">⌂</span>Overview</a>
+                    <a href="#homepage" class="admin-nav-link" data-view="homepage"><span class="admin-nav-icon">▤</span>Homepage content</a>
+                    <a href="#products" class="admin-nav-link" data-view="products"><span class="admin-nav-icon">◈</span>Live products<span class="nav-count" id="productCount">0</span></a>
+                    <a href="#members" class="admin-nav-link" data-view="members"><span class="admin-nav-icon">♙</span>Members<span class="nav-count" id="memberCount">0</span></a>
+                    <a href="#inquiries" class="admin-nav-link" data-view="inquiries"><span class="admin-nav-icon">✉</span>Enquiries<span class="nav-count" id="inquiryCount">0</span></a>
+                    <a href="#reviews" class="admin-nav-link" data-view="reviews"><span class="admin-nav-icon">★</span>Reviews<span class="nav-count" id="reviewCount">0</span></a>
+                    <a href="#settings" class="admin-nav-link" data-view="settings"><span class="admin-nav-icon">⚙</span>Settings</a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <div class="sidebar-account"><span class="account-avatar">A</span><span class="account-details"><strong>Administrator</strong><small id="adminEmailLabel"></small></span></div>
+                    <a href="https://avitechcorp.github.io/AviTech/public/" class="sidebar-utility"><span>↗</span>View website</a>
+                    <a href="https://avitechcorp.github.io/AviTech/public/member.html" class="sidebar-utility" target="_blank" rel="noopener noreferrer"><span>↗</span>Member area</a>
+                    <button type="button" class="sidebar-utility sidebar-signout" id="signOutButton"><span>⇥</span>Sign out</button>
+                </div>
+            </aside>
+
+            <div class="admin-main">
+                <header class="admin-topbar">
+                    <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Toggle admin menu" aria-expanded="false">☰</button>
+                    <div class="admin-breadcrumb"><span>Workspace</span><span>/</span><strong id="currentPageLabel">Overview</strong></div>
+                    <div class="topbar-actions"><span class="publish-state" id="publishState">All changes saved</span><button type="button" class="portal-submit topbar-publish" id="saveContentButton">Publish changes</button><button type="button" class="theme-toggle admin-theme-toggle" id="adminThemeToggle" aria-label="Switch to light mode" title="Switch to light mode"><span id="adminThemeIcon">☀️</span></button></div>
+                </header>
+                <div class="admin-content">
+                    <p class="portal-status admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+
+                    <section class="admin-view" id="view-overview" data-view-panel="overview">
+                        <div class="view-heading">
+                            <div><p class="eyebrow">WORKSPACE</p><h1>Welcome to your dashboard</h1><p class="panel-intro">Manage your AviTech website content and published products.</p></div>
+                        </div>
+                        <div class="overview-grid">
+                            <article class="overview-card"><span class="overview-icon">▤</span><div><span class="overview-value" id="overviewSectionCount">0</span><span class="overview-label">Homepage sections</span></div><a href="#homepage" aria-label="Edit homepage content">→</a></article>
+                            <article class="overview-card"><span class="overview-icon product-overview-icon">◈</span><div><span class="overview-value" id="overviewProductCount">0</span><span class="overview-label">Published products</span></div><a href="#products" aria-label="Manage products">→</a></article>
+                            <article class="overview-card"><span class="overview-icon status-overview-icon">✓</span><div><span class="overview-value overview-status">Connected</span><span class="overview-label">Firebase services</span></div></article>
+                        </div>
+                        <section class="admin-panel quick-actions-panel">
+                            <div class="panel-heading"><div><h2>Quick actions</h2><p class="panel-intro">Jump straight to the task you want to complete.</p></div></div>
+                            <div class="quick-actions">
+                                <a href="#homepage" class="quick-action"><span class="quick-action-icon">✎</span><span><strong>Edit homepage</strong><small>Update copy, sections, and links</small></span><span class="quick-action-arrow">→</span></a>
+                                <a href="#products" class="quick-action"><span class="quick-action-icon">＋</span><span><strong>Manage products</strong><small>Publish or update a live product</small></span><span class="quick-action-arrow">→</span></a>
+                                <a href="https://avitechcorp.github.io/AviTech/public/" class="quick-action"><span class="quick-action-icon">↗</span><span><strong>View public website</strong><small>See what visitors see</small></span><span class="quick-action-arrow">→</span></a>
+                            </div>
+                        </section>
+                        <div class="overview-note"><span>🔒</span><p><strong>Admin-only publishing</strong><br>Changes published here are shared with every visitor. Only the verified admin account can edit this content.</p></div>
+                    </section>
+
+                    <section class="admin-view" id="view-homepage" data-view-panel="homepage" hidden>
+                        <div class="view-heading">
+                            <div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Edit homepage</h1><p class="panel-intro">Update the sections visitors see on the main website. Publish when you're ready.</p></div>
+                        </div>
+                        <nav class="homepage-section-nav" id="homepageSectionNav" aria-label="Homepage sections"></nav>
+                        <section class="admin-panel homepage-editor-panel">
+                            <div id="contentEditor" class="content-editor"></div>
+                        </section>
+                    </section>
+
+                    <section class="admin-view" id="view-products" data-view-panel="products" hidden>
+                        <div class="view-heading">
+                            <div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Live products</h1><p class="panel-intro">Manage public product previews, member access levels, and product destinations.</p></div>
+                        </div>
+                        <section class="admin-panel">
+                            <div class="panel-heading"><div><h2 id="productFormHeading">Add a product</h2><p class="panel-intro">Add product details, a destination, and the account access level.</p></div></div>
+                            <form id="productEditor" class="product-editor">
+                                <input type="hidden" id="productId">
+                                <div class="editor-product-grid">
+                                    <div class="form-group"><label for="productName">Product name</label><input id="productName" maxlength="100" required></div>
+                                    <div class="form-group"><label for="productType">Type</label><select id="productType"><option value="web-app">Web application</option><option value="mobile-app">Mobile app</option><option value="website">Website</option><option value="desktop-app">Desktop application</option><option value="api">API service</option><option value="saas">SaaS platform</option><option value="other">Other</option></select></div>
+                                    <div class="form-group"><label for="productLink">Live URL</label><input id="productLink" type="url" placeholder="https://example.com" required></div>
+                                    <div class="form-group"><label for="productAccessLevel">Member access</label><select id="productAccessLevel"><option value="free">Free for verified accounts</option><option value="paid">Paid subscription required</option></select></div>
+                                    <div class="form-group"><label for="productIcon">Icon (emoji)</label><input id="productIcon" maxlength="8" value="🚀"></div>
+                                    <div class="form-group editor-product-wide"><label for="productDescription">Description</label><textarea id="productDescription" maxlength="500"></textarea></div>
+                                    <div class="form-group editor-product-wide"><label for="productTags">Tags (comma separated)</label><input id="productTags" placeholder="React, Node.js"></div>
+                                    <input id="productRating" type="hidden" value="0">
+                                </div>
+                                <div class="admin-actions">
+                                    <button class="portal-submit" id="saveProductButton" type="submit">Publish product</button>
+                                    <button class="portal-secondary" id="cancelProductEdit" type="button" hidden>Cancel edit</button>
+                                </div>
+                            </form>
+                        </section>
+                        <section class="admin-panel product-list-panel">
+                            <div class="panel-heading"><div><h2>Published products</h2><p class="panel-intro">Product details appear in the public preview; destinations are only available to eligible members.</p></div><span class="panel-count" id="productListCount">0 products</span></div>
+                            <div id="productAdminList" class="product-admin-list"></div>
+                        </section>
+                    </section>
+
+                    <section class="admin-view" id="view-members" data-view-panel="members" hidden>
+                        <div class="view-heading">
+                            <div><p class="eyebrow">MEMBER ACCESS</p><h1>Members</h1><p class="panel-intro">Manually grant or revoke subscription access after confirming payment outside this site. Only verified members who open the member area appear here.</p></div>
+                        </div>
+                        <section class="admin-panel">
+                            <div class="panel-heading"><div><h2>Subscription access</h2><p class="panel-intro">One active subscription grants access to every product marked as paid.</p></div><span class="panel-count" id="memberListCount">0 members</span></div>
+                            <div id="memberAdminList" class="member-admin-list" aria-live="polite"></div>
+                        </section>
+                    </section>
+
+                    <section class="admin-view" id="view-inquiries" data-view-panel="inquiries" hidden>
+                        <div class="view-heading">
+                            <div><p class="eyebrow">CLIENT MESSAGES</p><h1>Enquiries</h1><p class="panel-intro">Messages sent through the public website contact form. New messages appear here in real time.</p></div>
+                        </div>
+                        <section class="admin-panel inquiry-list-panel">
+                            <div class="panel-heading"><div><h2>Contact inbox</h2><p class="panel-intro">Select a client’s name to view their message and contact details.</p></div><span class="panel-count" id="inquiryListCount">0 enquiries</span></div>
+                            <div id="inquiryAdminList" class="inquiry-admin-list" aria-live="polite"></div>
+                        </section>
+                        <dialog class="inquiry-dialog" id="inquiryDialog" aria-labelledby="inquiryDialogName">
+                            <div class="inquiry-dialog-header">
+                                <div><p class="eyebrow">CLIENT ENQUIRY</p><h2 id="inquiryDialogName"></h2></div>
+                                <button type="button" class="inquiry-dialog-close" id="closeInquiryDialog" aria-label="Close enquiry details">×</button>
+                            </div>
+                            <p class="inquiry-dialog-date" id="inquiryDialogDate"></p>
+                            <h3 class="inquiry-dialog-subject" id="inquiryDialogSubject"></h3>
+                            <p class="inquiry-dialog-message" id="inquiryDialogMessage"></p>
+                            <div class="inquiry-dialog-contacts" id="inquiryDialogContacts"></div>
+                            <div class="inquiry-dialog-actions">
+                                <button type="button" class="portal-secondary" id="toggleInquiryStatusButton"></button>
+                                <button type="button" class="editor-remove" id="deleteInquiryButton">Delete enquiry</button>
+                            </div>
+                            <p class="inquiry-dialog-status" id="inquiryDialogStatus" role="status" aria-live="polite"></p>
+                        </dialog>
+                    </section>
+
+                    <section class="admin-view" id="view-reviews" data-view-panel="reviews" hidden>
+                        <div class="view-heading">
+                            <div><p class="eyebrow">PRODUCT FEEDBACK</p><h1>Reviews & ratings</h1><p class="panel-intro">Read client feedback and reply. Your response appears publicly and is emailed to the reviewer.</p></div>
+                        </div>
+                        <section class="admin-panel review-inbox-panel">
+                            <div class="panel-heading"><div><h2>Review inbox</h2><p class="panel-intro">Select a reviewer’s name to read their review and reply.</p></div><span class="panel-count" id="reviewListCount">0 reviews</span></div>
+                            <div id="reviewAdminList" class="inquiry-admin-list" aria-live="polite"></div>
+                        </section>
+                        <dialog class="inquiry-dialog review-admin-dialog" id="adminReviewDialog" aria-labelledby="adminReviewName">
+                            <div class="inquiry-dialog-header">
+                                <div><p class="eyebrow">PRODUCT REVIEW</p><h2 id="adminReviewName"></h2></div>
+                                <button type="button" class="inquiry-dialog-close" id="closeAdminReview" aria-label="Close review details">×</button>
+                            </div>
+                            <p class="inquiry-dialog-date" id="adminReviewDate"></p>
+                            <p class="admin-review-product" id="adminReviewProduct"></p>
+                            <p class="admin-review-stars" id="adminReviewStars" aria-label="Rating"></p>
+                            <p class="inquiry-dialog-message" id="adminReviewComment"></p>
+                            <div class="inquiry-dialog-contacts" id="adminReviewContacts"></div>
+                            <form id="adminReviewReplyForm" class="admin-review-reply-form">
+                                <label for="adminReviewReply">Your reply</label>
+                                <textarea id="adminReviewReply" rows="4" maxlength="2000" required></textarea>
+                                <button type="submit" class="portal-submit" id="sendReviewReplyButton">Send reply & notify reviewer</button>
+                                <p id="adminReviewReplyStatus" class="inquiry-dialog-status" role="status" aria-live="polite"></p>
+                            </form>
+                        </dialog>
+                    </section>
+
+                    <section class="admin-view" id="view-settings" data-view-panel="settings" hidden>
+                        <div class="view-heading">
+                            <div><p class="eyebrow">PREFERENCES & SECURITY</p><h1>Settings</h1><p class="panel-intro">Manage your admin account security and dashboard appearance.</p></div>
+                        </div>
+                        <section class="admin-panel settings-panel">
+                            <div class="settings-section-heading"><span class="settings-icon">◉</span><div><h2>Admin account</h2><p class="panel-intro">Your account email is used to identify the authorized site administrator.</p></div></div>
+                            <div class="settings-info-row"><span>Admin email</span><strong id="settingsAdminEmail">—</strong><span class="settings-badge">Verified admin</span></div>
+                        </section>
+                        <section class="admin-panel settings-panel">
+                            <div class="settings-section-heading"><span class="settings-icon">⌑</span><div><h2>Change password</h2><p class="panel-intro">For your security, confirm your current password before choosing a new one.</p></div></div>
+                            <form id="changePasswordForm" class="settings-form">
+                                <div class="form-group"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required></div>
+                                <div class="form-group"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="6" required><small class="field-help">Use at least 6 characters.</small></div>
+                                <div class="form-group"><label for="confirmNewPassword">Confirm new password</label><input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="6" required></div>
+                                <div class="settings-form-actions"><button type="submit" class="portal-submit" id="changePasswordButton">Update password</button><span class="settings-form-status" id="passwordStatus" role="status" aria-live="polite"></span></div>
+                            </form>
+                        </section>
+                        <section class="admin-panel settings-panel appearance-panel">
+                            <div class="settings-section-heading"><span class="settings-icon">◐</span><div><h2>Appearance</h2><p class="panel-intro">Choose the display mode for the admin dashboard and public website.</p></div></div>
+                            <div class="appearance-setting"><span><strong>Color theme</strong><small>Your theme preference is shared with the main website on this browser.</small></span><button type="button" class="portal-secondary settings-theme-button" id="settingsThemeButton"><span id="settingsThemeIcon">☀️</span><span id="settingsThemeLabel">Switch to light mode</span></button></div>
+                        </section>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
