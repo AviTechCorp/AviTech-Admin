@@ -49,7 +49,7 @@ export const DEFAULT_SITE_CONTENT = {
     products: {
         titleLead: 'Live ',
         titleAccent: 'Products',
-        description: 'Preview our products. Register for an account to see what is available to you.',
+        description: 'Some products are available without registration; sign in to access member-only products.',
         emptyMessage: 'No products have been published yet.',
         noResultsMessage: 'No products found matching your search.'
     },

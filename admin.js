@@ -102,6 +102,12 @@ function formatLabel(value) {
         .replace(/^./, character => character.toUpperCase());
 }
 
+function productAccessLabel(accessLevel) {
+    if (accessLevel === 'public') return 'Public · no registration';
+    if (accessLevel === 'paid') return 'Paid subscription';
+    return 'Free member access';
+}
+
 function setStatus(message, isError = false) {
     status.textContent = message;
     status.classList.toggle('error', isError);
@@ -423,7 +429,7 @@ async function loadAdminProducts() {
             name.textContent = product.name;
             const access = document.createElement('span');
             access.className = 'product-access-label';
-            access.textContent = product.accessLevel === 'paid' ? 'Paid subscription' : 'Free account';
+            access.textContent = productAccessLabel(product.accessLevel);
             const link = document.createElement('a');
             if (product.link) {
                 link.href = product.link;
@@ -474,7 +480,7 @@ async function migrateLegacyProducts() {
     const needsMigration = snapshot.docs.filter(product => {
         const data = product.data();
         return Object.prototype.hasOwnProperty.call(data, 'link')
-            || !['free', 'paid'].includes(data.accessLevel);
+            || !['public', 'free', 'paid'].includes(data.accessLevel);
     });
 
     for (let offset = 0; offset < needsMigration.length; offset += 200) {
@@ -482,7 +488,7 @@ async function migrateLegacyProducts() {
         needsMigration.slice(offset, offset + 200).forEach(product => {
             const data = product.data();
             const updates = {
-                accessLevel: ['free', 'paid'].includes(data.accessLevel) ? data.accessLevel : 'free'
+                accessLevel: ['public', 'free', 'paid'].includes(data.accessLevel) ? data.accessLevel : 'free'
             };
             if (Object.prototype.hasOwnProperty.call(data, 'link')) {
                 if (typeof data.link !== 'string' || !/^https?:\/\//i.test(data.link)) {
@@ -974,7 +980,10 @@ onAuthStateChanged(auth, async user => {
         stopAdminSubscriptions();
         gate.hidden = false;
         dashboard.hidden = true;
-        window.location.replace('https://avitechcorp.github.io/AviTech/public/member.html');
+        const memberAreaUrl = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+            ? new URL('../public/member.html', window.location.href).href
+            : 'https://avitechcorp.github.io/AviTech/public/member.html';
+        window.location.replace(memberAreaUrl);
         verifyAgainButton.hidden = true;
         resendVerificationButton.hidden = true;
         return;
